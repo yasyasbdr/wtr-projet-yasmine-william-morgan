@@ -3,14 +3,6 @@
 Jeu d'échecs en ligne en temps réel : salons de partie avec chat (WebSocket / socket.io),
 actualités, notifications et tableau de bord admin (SSE).
 
-## Groupe
-
-| Prénom | NOM | Classe |
-|---|---|---|
-| Yasmine | TODO | TODO |
-| William | TODO | TODO |
-| Morgan | TODO | TODO |
-
 ## Stack
 
 - **API** : AdonisJS 7 (TypeScript), dossier [`api/`](api/)
