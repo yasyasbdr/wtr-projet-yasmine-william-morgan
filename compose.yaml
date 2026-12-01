@@ -1,0 +1,37 @@
+services:
+  # Base de données PostgreSQL
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: chess
+      POSTGRES_PASSWORD: chess
+      POSTGRES_DB: chess
+    ports:
+      # 5433 côté machine pour ne pas entrer en conflit avec un PostgreSQL déjà installé
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chess -d chess"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # API AdonisJS (REST + SSE, puis socket.io)
+  api:
+    build: ./api
+    env_file: ./api/.env
+    # Ces valeurs remplacent celles de api/.env à l'intérieur du conteneur
+    environment:
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      DB_HOST: db
+      DB_PORT: 5432
+    ports:
+      - "3333:3333"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

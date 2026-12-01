@@ -1,0 +1,10 @@
+/* eslint-disable prettier/prettier */
+import type { routes } from './index.ts'
+
+export interface ApiDefinition {
+  session: {
+    store: typeof routes['session.store']
+    show: typeof routes['session.show']
+    destroy: typeof routes['session.destroy']
+  }
+}
