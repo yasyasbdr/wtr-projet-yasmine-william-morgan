@@ -7,4 +7,7 @@ export interface ApiDefinition {
     show: typeof routes['session.show']
     destroy: typeof routes['session.destroy']
   }
+  events: {
+    stream: typeof routes['events.stream']
+  }
 }

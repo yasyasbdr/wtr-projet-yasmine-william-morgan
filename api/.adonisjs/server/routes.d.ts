@@ -7,12 +7,15 @@ export type ScannedRoutes = {
     'session.store': { paramsTuple?: []; params?: {} }
     'session.show': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
+    'events.stream': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'session.show': { paramsTuple?: []; params?: {} }
+    'events.stream': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'session.show': { paramsTuple?: []; params?: {} }
+    'events.stream': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'session.store': { paramsTuple?: []; params?: {} }
