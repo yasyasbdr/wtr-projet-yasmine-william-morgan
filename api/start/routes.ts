@@ -21,6 +21,8 @@ router
       .group(() => {
         router.get('session', [controllers.Session, 'show'])
         router.delete('session', [controllers.Session, 'destroy'])
+
+        router.get('events', [controllers.Events, 'stream'])
       })
       .use(middleware.auth())
   })

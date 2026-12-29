@@ -47,6 +47,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/session_controller').default['destroy']>>>
     }
   }
+  'events.stream': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/events'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/events_controller').default['stream']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/events_controller').default['stream']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/events_controller').default['stream']>>>
+    }
+  }
 }
 
 export namespace Route {

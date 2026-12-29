@@ -64,14 +64,14 @@ Comptes de test : `admin@chess.test` / `admin1234`, puis `alice@`, `bob@` et `ch
 
 ### C1 : `feat(front): ajouter Vue, la page de connexion et nginx`
 
-- [ ] **a.** `.gitignore` à la racine avec `docs/*.pdf`. Dans `compose.yaml`, `env_file` lit `api/.env.example`, puis `api/.env` avec `required: false`. À voir : `docker compose config -q` passe sans `api/.env`.
-- [ ] **b.** `web/` créé avec `npm create vue@latest web -- --ts --router --bare`. Proxy Vite pour `/api` et `/socket.io` (`ws: true`). Page de connexion, déconnexion, redirection vers `/login` si `GET /api/session` répond 401, page admin réservée à l'admin.
-- [ ] **c.** `web/Dockerfile` (compilation, puis nginx) et service `web` sur le port 8080. nginx sert Vue et transmet `/api/` et `/socket.io/` à `api`. À voir : la connexion marche sur `localhost:8080`.
+- [x] **a.** `.gitignore` à la racine avec `docs/*.pdf`. Dans `compose.yaml`, `env_file` lit `api/.env.example`, puis `api/.env` avec `required: false`. À voir : `docker compose config -q` passe sans `api/.env`.
+- [x] **b.** `web/` créé avec `npm create vue@latest web -- --ts --router --bare`. Proxy Vite pour `/api` et `/socket.io` (`ws: true`). Page de connexion, déconnexion, redirection vers `/login` si `GET /api/session` répond 401, page admin réservée à l'admin.
+- [x] **c.** `web/Dockerfile` (compilation, puis nginx) et service `web` sur le port 8080. nginx sert Vue et transmet `/api/` et `/socket.io/` à `api`. À voir : la connexion marche sur `localhost:8080`.
 
 ### C2 : `feat(sse): ouvrir une connexion SSE par utilisateur`
 
-- [ ] **a.** `api/app/services/sse.ts`, slide 39 : `sendToUser`, `sendToAll`, `sendToAdmins`, et un ping toutes les 25 s.
-- [ ] **b.** Route `GET /api/events`, réservée aux connectés. Côté Vue, `web/src/events.ts` (slide 38) ouvre un seul `EventSource` pour toute l'application. À voir : 401 sans cookie, une seule requête `events` ouverte dans l'onglet Réseau.
+- [x] **a.** `api/app/services/sse.ts`, slide 39 : `sendToUser`, `sendToAll`, `sendToAdmins`, et un ping toutes les 25 s.
+- [x] **b.** Route `GET /api/events`, réservée aux connectés. Côté Vue, `web/src/events.ts` (slide 38) ouvre un seul `EventSource` pour toute l'application. À voir : 401 sans cookie, une seule requête `events` ouverte dans l'onglet Réseau.
 
 ### C3 : `feat(actus): publier et suivre les actualités en direct`
 

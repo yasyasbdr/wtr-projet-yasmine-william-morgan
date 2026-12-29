@@ -17,6 +17,8 @@ const router = createRouter({
 // avec les middlewares auth et admin : le code du navigateur peut être modifié.
 router.beforeEach((to) => {
   if (!user.value && to.path !== '/login') return '/login'
+  // Se connecter une deuxième fois ouvrirait une deuxième connexion SSE
+  if (user.value && to.path === '/login') return '/'
   if (to.meta.admin && user.value?.role !== 'admin') return '/'
 })
 
