@@ -15,22 +15,23 @@ actualités, notifications et tableau de bord admin (SSE).
 
 - **API** : AdonisJS 7 (TypeScript), dossier [`api/`](api/)
 - **Base de données** : PostgreSQL 18
-- **Front** : Vue.js 3 (TypeScript) — à venir
+- **Front** : Vue.js 3 (TypeScript), dossier [`web/`](web/), servi par nginx dans Docker
 - **Temps réel** : socket.io (WebSocket) et SSE — à venir
 
 ## Lancer le projet avec Docker
 
-Prérequis : Docker avec Docker Compose.
+Prérequis : Docker avec Docker Compose 2.24 ou plus (pour le `.env` facultatif).
 
 ```bash
 # 1. Créer le fichier d'environnement (les valeurs par défaut fonctionnent en local)
+#    Facultatif avec Docker : sans api/.env, les valeurs de api/.env.example sont utilisées
 cp api/.env.example api/.env
 
 # 2. Construire et lancer tout le projet (base de données comprise)
 docker compose up --build -d
 ```
 
-L'API répond sur http://localhost:3333 (test : http://localhost:3333/api/health).
+Le site répond sur http://localhost:8080. nginx transmet `/api/` et `/socket.io/` à l'API.
 
 Au démarrage, le conteneur `api` exécute automatiquement les migrations puis les fixtures :
 il n'y a rien d'autre à lancer.
@@ -82,6 +83,16 @@ cp .env.example .env             # si pas déjà fait
 node ace migration:run
 node ace db:seed
 npm run dev                      # rechargement à chaud sur http://localhost:3333
+```
+
+## Développer le front sans reconstruire l'image
+
+L'API doit déjà tourner sur le port 3333, avec Docker ou avec `npm run dev`.
+
+```bash
+cd web
+npm install
+npm run dev                      # rechargement à chaud sur http://localhost:5173
 ```
 
 ## Site déployé

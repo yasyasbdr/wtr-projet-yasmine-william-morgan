@@ -20,7 +20,11 @@ services:
   # API AdonisJS (REST + SSE, puis socket.io)
   api:
     build: ./api
-    env_file: ./api/.env
+    # Le deuxième fichier remplace le premier. Il est facultatif : un clone neuf démarre sans api/.env
+    env_file:
+      - ./api/.env.example
+      - path: ./api/.env
+        required: false
     # Ces valeurs remplacent celles de api/.env à l'intérieur du conteneur
     environment:
       HOST: 0.0.0.0
@@ -31,6 +35,21 @@ services:
       - "3333:3333"
     depends_on:
       db:
+        condition: service_healthy
+    # Prête seulement après les migrations et les fixtures
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3333/api/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # nginx : sert Vue et transmet /api/ et /socket.io/ à l'API
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
         condition: service_healthy
 
 volumes:
