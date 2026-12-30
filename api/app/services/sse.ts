@@ -1,7 +1,7 @@
 import type User from '#models/user'
 import type { ServerResponse } from 'node:http'
 
-// Set de connexions, une map par user
+// Set de connexions
 const clients = new Map<number, Set<ServerResponse>>()
 
 // sauvegarde des admins

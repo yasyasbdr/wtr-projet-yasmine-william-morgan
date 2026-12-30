@@ -24,6 +24,9 @@ router
 
         router.get('events', [controllers.Events, 'stream'])
 
+        router.get('news', [controllers.News, 'index'])
+        router.post('news', [controllers.News, 'store']).use(middleware.admin())
+
         router.get('dashboard', [controllers.Dashboard, 'show']).use(middleware.admin())
       })
       .use(middleware.auth())

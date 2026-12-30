@@ -60,6 +60,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/events_controller').default['stream']>>>
     }
   }
+  'news.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/news'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/news_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/news_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/news_controller').default['index']>>>
+    }
+  }
+  'news.store': {
+    methods: ["POST"]
+    pattern: '/api/news'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/news').newsValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/news').newsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/news_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/news_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/news_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'dashboard.show': {
     methods: ["GET","HEAD"]
     pattern: '/api/dashboard'
