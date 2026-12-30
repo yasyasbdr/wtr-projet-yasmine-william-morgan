@@ -99,8 +99,8 @@ Demande dans `main` : la table `games` (A), socket.io et `room:join` (B).
 
 ### B2 : `feat(salon): rejoindre une partie et voir qui est là`
 
-- [ ] **a.** `room:join` et `room:leave` avec ack (slide 64). `room:members` envoyé à toute la room à chaque arrivée et départ, y compris sur `disconnecting`.
-- [ ] **b.** Page d'une partie : liste des présents. À voir : deux navigateurs, chacun voit l'autre arriver puis partir.
+- [x] **a.** `room:join` et `room:leave` avec ack (slide 64). `room:members` envoyé à toute la room à chaque arrivée et départ, y compris sur `disconnecting`.
+- [x] **b.** Page d'une partie : liste des présents. À voir : deux navigateurs, chacun voit l'autre arriver puis partir.
 
 ### B3 : `feat(chat): discuter dans une partie`
 
