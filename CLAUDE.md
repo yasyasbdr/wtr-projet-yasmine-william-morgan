@@ -90,6 +90,37 @@ Demande dans `main` : la table `games` (A), socket.io et `room:join` (B).
 - [ ] **a.** Mise en ligne : nouvelle `APP_KEY`, `APP_URL` en `https`, ports 3333 et 5433 fermés au public. À voir en ligne : `101` pour le WebSocket, événements SSE reçus sans retard.
 - [ ] **b.** README : tout le point 4 des contraintes du sujet. Demande-moi les noms et les classes.
 
+## Étapes de B
+
+### B1 : `feat(ws): brancher socket.io et son authentification`
+
+- [x] **a.** `api/start/socket.ts`, préchargé seulement pour `web` (slides 50 et 67) : `io` créé dans `app.ready` avec `transports: ["websocket"]`, `io.use` lit le cookie de session et remplit `socket.data.userId`, chaque socket rejoint `user:<id>`. À voir : sans cookie, `connect_error` « unauthorized ».
+- [x] **b.** `web/src/socket.ts` : un seul socket pour toute l'application, ouvert à la connexion, fermé à la déconnexion. À voir : `101` dans l'onglet Réseau (filtre WS), aucune requête `polling`.
+
+### B2 : `feat(salon): rejoindre une partie et voir qui est là`
+
+- [ ] **a.** `room:join` et `room:leave` avec ack (slide 64). `room:members` envoyé à toute la room à chaque arrivée et départ, y compris sur `disconnecting`.
+- [ ] **b.** Page d'une partie : liste des présents. À voir : deux navigateurs, chacun voit l'autre arriver puis partir.
+
+### B3 : `feat(chat): discuter dans une partie`
+
+- [ ] **a.** `chat:message` avec ack, refusé hors de la room (slide 57).
+- [ ] **b.** Zone de chat dans la page d'une partie, affichée avec `{{ }}`.
+
+### B4 : `feat(dashboard): suivre l'activité du site en direct`
+
+- [ ] **a.** Événement SSE `dashboard` par `sendToAdmins` : connectés et activité de chaque salon.
+- [ ] **b.** Tableau de bord dans la page admin.
+
+### B5 : `feat(chat): indiquer qui écrit et envoyer des messages privés`
+
+- [ ] **a.** `chat:typing`, qui disparaît à l'arrêt ou à l'envoi.
+- [ ] **b.** `chat:private` vers la room `user:<id>` (slide 59). À voir : reçu dans tous les onglets du destinataire, et seulement les siens.
+
+### B6 : `feat(chat): envoyer une image`
+
+- [ ] **a.** `chat:image`, 500 Ko au maximum, refus motivé au-delà.
+
 ## Contrat entre nous trois (préviens-moi avant de le changer)
 
 Toute action envoyée par WebSocket reçoit un ack : `{ ok: true }` ou `{ ok: false, reason: "coup illégal" }`.

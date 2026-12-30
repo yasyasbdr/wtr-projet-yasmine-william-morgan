@@ -67,6 +67,8 @@ export default defineConfig({
     () => import('#start/routes'),
     () => import('#start/kernel'),
     () => import('#start/validator'),
+    // seulement "web" : une commande ace n'a pas de serveur HTTP pour socket.io
+    { file: () => import('#start/socket'), environment: ['web'] },
   ],
 
   /*
