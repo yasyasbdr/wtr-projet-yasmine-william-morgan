@@ -4,6 +4,12 @@ import { countMessage, sendDashboard } from '#services/dashboard'
 
 const MAX_LENGTH = 500
 
+// Pas de SVG : un SVG peut contenir du JavaScript
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp']
+// Piège 14 : au-delà de 1 Mo par message (maxHttpBufferSize par défaut),
+// socket.io coupe la connexion. 500 Ko laisse de la marge.
+const MAX_IMAGE_SIZE = 500 * 1024
+
 // Vérifications communes au message public et au message privé : null si tout va bien
 function checkText(text: unknown) {
   if (typeof text !== 'string' || text.trim() === '') return 'message vide'
@@ -36,6 +42,40 @@ export function registerChatHandlers(io: Server, socket: Socket) {
       gameId,
       from: me(),
       text: text.trim(),
+      sentAt: new Date().toISOString(),
+    })
+    ack({ ok: true })
+
+    countMessage(gameId)
+    sendDashboard(io)
+  })
+
+  // Bonus « envoi d'images » : l'image arrive en binaire (Buffer) par le WebSocket,
+  // sans upload HTTP. SSE ne pourrait pas : texte UTF-8 uniquement (slide 41).
+  socket.on('chat:image', (payload: { gameId: number; type: string; data: Buffer }, ack: Ack) => {
+    if (typeof ack !== 'function') return
+    const { gameId, type, data } = payload ?? {}
+    const room = 'game:' + gameId
+    if (!socket.rooms.has(room)) {
+      return ack({ ok: false, reason: "tu n'es pas dans cette partie" })
+    }
+    if (!IMAGE_TYPES.includes(type)) {
+      return ack({ ok: false, reason: 'format refusé (png, jpeg, gif ou webp)' })
+    }
+    if (!Buffer.isBuffer(data) || data.length === 0) {
+      return ack({ ok: false, reason: 'image invalide' })
+    }
+    // Revérifié ici : le navigateur peut être modifié
+    if (data.length > MAX_IMAGE_SIZE) {
+      return ack({ ok: false, reason: 'image trop lourde (500 Ko au maximum)' })
+    }
+
+    // Comme un message : toute la partie, expéditeur compris
+    io.to(room).emit('chat:image', {
+      gameId,
+      from: me(),
+      type,
+      data,
       sentAt: new Date().toISOString(),
     })
     ack({ ok: true })

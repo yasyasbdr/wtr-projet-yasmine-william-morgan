@@ -119,7 +119,7 @@ Demande dans `main` : la table `games` (A), socket.io et `room:join` (B).
 
 ### B6 : `feat(chat): envoyer une image`
 
-- [ ] **a.** `chat:image`, 500 Ko au maximum, refus motivé au-delà.
+- [x] **a.** `chat:image`, 500 Ko au maximum, refus motivé au-delà.
 
 ## Contrat entre nous trois (préviens-moi avant de le changer)
 
