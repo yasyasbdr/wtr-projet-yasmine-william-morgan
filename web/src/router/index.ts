@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { user } from '@/session'
 import AdminView from '@/views/AdminView.vue'
+import GameView from '@/views/GameView.vue'
 import HomeView from '@/views/HomeView.vue'
 import LoginView from '@/views/LoginView.vue'
 
@@ -10,6 +11,7 @@ const router = createRouter({
     { path: '/', component: HomeView },
     { path: '/login', component: LoginView },
     { path: '/admin', component: AdminView, meta: { admin: true } },
+    { path: '/games/:id', component: GameView },
   ],
 })
 

@@ -14,6 +14,7 @@ import app from '@adonisjs/core/services/app'
 import logger from '@adonisjs/core/services/logger'
 import server from '@adonisjs/core/services/server'
 import User from '#models/user'
+import { registerRoomHandlers } from '#services/room'
 
 // Exporté pour que le chat, le coup et la modération puissent émettre
 export let io: Server
@@ -50,5 +51,8 @@ app.ready(() => {
     socket.on('disconnect', () => {
       logger.info('socket parti : user %d', socket.data.userId)
     })
+
+    // Un fichier par domaine : rejoindre, quitter, et savoir qui est là
+    registerRoomHandlers(io, socket)
   })
 })
