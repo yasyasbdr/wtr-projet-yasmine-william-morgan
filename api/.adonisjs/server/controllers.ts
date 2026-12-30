@@ -6,5 +6,6 @@
 export const controllers = {
   Dashboard: () => import('#controllers/dashboard_controller'),
   Events: () => import('#controllers/events_controller'),
+  News: () => import('#controllers/news_controller'),
   Session: () => import('#controllers/session_controller'),
 }

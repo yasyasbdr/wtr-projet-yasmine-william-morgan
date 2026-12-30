@@ -10,6 +10,10 @@ export interface ApiDefinition {
   events: {
     stream: typeof routes['events.stream']
   }
+  news: {
+    index: typeof routes['news.index']
+    store: typeof routes['news.store']
+  }
   dashboard: {
     show: typeof routes['dashboard.show']
   }

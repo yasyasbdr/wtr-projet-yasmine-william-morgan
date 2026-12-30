@@ -32,6 +32,18 @@ const routes = {
     tokens: [[0,"api"],[0,"events"]],
     types: placeholder as Registry['events.stream']['types'],
   },
+  'news.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/news',
+    tokens: [[0,"api"],[0,"news"]],
+    types: placeholder as Registry['news.index']['types'],
+  },
+  'news.store': {
+    methods: ["POST"],
+    pattern: '/api/news',
+    tokens: [[0,"api"],[0,"news"]],
+    types: placeholder as Registry['news.store']['types'],
+  },
   'dashboard.show': {
     methods: ["GET","HEAD"],
     pattern: '/api/dashboard',

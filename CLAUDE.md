@@ -75,8 +75,8 @@ Comptes de test : `admin@chess.test` / `admin1234`, puis `alice@`, `bob@` et `ch
 
 ### C3 : `feat(actus): publier et suivre les actualités en direct`
 
-- [ ] **a.** Table `news`, 2 actualités dans les fixtures, `GET /api/news`, `POST /api/news` réservé à l'admin. À voir : 403 avec `alice`.
-- [ ] **b.** Fil d'actualités : les anciennes au chargement, les nouvelles par SSE. Formulaire de publication pour l'admin.
+- [x] **a.** Table `news`, 2 actualités dans les fixtures, `GET /api/news`, `POST /api/news` réservé à l'admin. À voir : 403 avec `alice`.
+- [x] **b.** Fil d'actualités : les anciennes au chargement, les nouvelles par SSE. Formulaire de publication pour l'admin.
 
 ### C4 : `feat(moderation): exclure un joueur d'une partie`
 
