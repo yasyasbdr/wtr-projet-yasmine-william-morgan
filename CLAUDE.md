@@ -109,8 +109,8 @@ Demande dans `main` : la table `games` (A), socket.io et `room:join` (B).
 
 ### B4 : `feat(dashboard): suivre l'activité du site en direct`
 
-- [ ] **a.** Événement SSE `dashboard` par `sendToAdmins` : connectés et activité de chaque salon.
-- [ ] **b.** Tableau de bord dans la page admin.
+- [x] **a.** Événement SSE `dashboard` par `sendToAdmins` : connectés et activité de chaque salon.
+- [x] **b.** Tableau de bord dans la page admin.
 
 ### B5 : `feat(chat): indiquer qui écrit et envoyer des messages privés`
 
@@ -130,7 +130,7 @@ Toute action envoyée par WebSocket reçoit un ack : `{ ok: true }` ou `{ ok: fa
 | WebSocket, client vers serveur | `room:join`, `room:leave`, `chat:message`, `chat:typing`, `chat:private`, `chat:image`, `game:move`, `admin:kick` |
 | WebSocket, serveur vers client | `room:members`, `room:kicked`, `chat:message`, `chat:typing`, `chat:private`, `chat:image`, `game:state` |
 | SSE, sur `/api/events` | `news`, `notification`, `dashboard` (admin seulement) |
-| HTTP | `POST`, `GET` et `DELETE /api/session`, `GET` et `POST /api/games`, `GET /api/news`, `POST /api/news` (admin) |
+| HTTP | `POST`, `GET` et `DELETE /api/session`, `GET` et `POST /api/games`, `GET /api/news`, `POST /api/news` (admin), `GET /api/dashboard` (admin : l'état actuel, puis les changements par SSE) |
 
 Ce que chacun fournit aux autres :
 - **C** : `sendToUser`, `sendToAll`, `sendToAdmins`, `isBanned(gameId, userId)`.

@@ -10,4 +10,7 @@ export interface ApiDefinition {
   events: {
     stream: typeof routes['events.stream']
   }
+  dashboard: {
+    show: typeof routes['dashboard.show']
+  }
 }

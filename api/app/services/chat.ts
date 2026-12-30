@@ -1,5 +1,6 @@
 import type { Server, Socket } from 'socket.io'
 import type { Ack } from '#services/room'
+import { countMessage, sendDashboard } from '#services/dashboard'
 
 const MAX_LENGTH = 500
 
@@ -33,5 +34,8 @@ export function registerChatHandlers(io: Server, socket: Socket) {
       sentAt: new Date().toISOString(),
     })
     ack({ ok: true })
+
+    countMessage(gameId)
+    sendDashboard(io)
   })
 }

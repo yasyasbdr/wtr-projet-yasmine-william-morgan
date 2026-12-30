@@ -16,6 +16,7 @@ import server from '@adonisjs/core/services/server'
 import User from '#models/user'
 import { registerRoomHandlers } from '#services/room'
 import { registerChatHandlers } from '#services/chat'
+import { sendDashboard } from '#services/dashboard'
 
 // Exporté pour que le chat, le coup et la modération puissent émettre
 export let io: Server
@@ -50,9 +51,13 @@ app.ready(() => {
     // socket.id ne suffit pas (slide 59) : il change à chaque reconnexion.
     socket.join('user:' + socket.data.userId)
     logger.info('socket connecté : user %d', socket.data.userId)
+    // Le nombre de connectés a peut-être changé
+    sendDashboard(io)
 
     socket.on('disconnect', () => {
       logger.info('socket parti : user %d', socket.data.userId)
+      // À "disconnect", le socket ne compte déjà plus : connectés et présents sont à jour
+      sendDashboard(io)
     })
 
     // Un fichier par domaine : rejoindre, quitter, et savoir qui est là

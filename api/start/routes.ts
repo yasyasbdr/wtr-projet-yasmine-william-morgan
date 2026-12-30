@@ -23,6 +23,8 @@ router
         router.delete('session', [controllers.Session, 'destroy'])
 
         router.get('events', [controllers.Events, 'stream'])
+
+        router.get('dashboard', [controllers.Dashboard, 'show']).use(middleware.admin())
       })
       .use(middleware.auth())
   })
