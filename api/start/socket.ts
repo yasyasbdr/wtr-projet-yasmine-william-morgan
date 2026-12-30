@@ -15,6 +15,7 @@ import logger from '@adonisjs/core/services/logger'
 import server from '@adonisjs/core/services/server'
 import User from '#models/user'
 import { registerRoomHandlers } from '#services/room'
+import { registerChatHandlers } from '#services/chat'
 
 // Exporté pour que le chat, le coup et la modération puissent émettre
 export let io: Server
@@ -39,6 +40,8 @@ app.ready(() => {
 
     // L'identité vient du serveur, jamais de socket.id ni du client
     socket.data.userId = user.id
+    // Lu une seule fois ici : le chat n'interroge pas la base à chaque message
+    socket.data.name = user.fullName ?? user.email
     next()
   })
 
@@ -54,5 +57,6 @@ app.ready(() => {
 
     // Un fichier par domaine : rejoindre, quitter, et savoir qui est là
     registerRoomHandlers(io, socket)
+    registerChatHandlers(io, socket)
   })
 })

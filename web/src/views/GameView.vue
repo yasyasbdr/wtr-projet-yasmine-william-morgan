@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import ChatBox from '@/components/ChatBox.vue'
 import RoomMembers from '@/components/RoomMembers.vue'
 import { socket } from '@/socket'
 
@@ -23,5 +24,8 @@ onUnmounted(() => {
 <template>
   <h1>Partie {{ gameId }}</h1>
   <p v-if="error" class="error">{{ error }}</p>
-  <RoomMembers v-else :game-id="gameId" />
+  <template v-else>
+    <RoomMembers :game-id="gameId" />
+    <ChatBox :game-id="gameId" />
+  </template>
 </template>
