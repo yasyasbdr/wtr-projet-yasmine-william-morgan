@@ -114,8 +114,8 @@ Demande dans `main` : la table `games` (A), socket.io et `room:join` (B).
 
 ### B5 : `feat(chat): indiquer qui écrit et envoyer des messages privés`
 
-- [ ] **a.** `chat:typing`, qui disparaît à l'arrêt ou à l'envoi.
-- [ ] **b.** `chat:private` vers la room `user:<id>` (slide 59). À voir : reçu dans tous les onglets du destinataire, et seulement les siens.
+- [x] **a.** `chat:typing`, qui disparaît à l'arrêt ou à l'envoi.
+- [x] **b.** `chat:private` vers la room `user:<id>` (slide 59). À voir : reçu dans tous les onglets du destinataire, et seulement les siens.
 
 ### B6 : `feat(chat): envoyer une image`
 
