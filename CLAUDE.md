@@ -104,8 +104,8 @@ Demande dans `main` : la table `games` (A), socket.io et `room:join` (B).
 
 ### B3 : `feat(chat): discuter dans une partie`
 
-- [ ] **a.** `chat:message` avec ack, refusé hors de la room (slide 57).
-- [ ] **b.** Zone de chat dans la page d'une partie, affichée avec `{{ }}`.
+- [x] **a.** `chat:message` avec ack, refusé hors de la room (slide 57).
+- [x] **b.** Zone de chat dans la page d'une partie, affichée avec `{{ }}`.
 
 ### B4 : `feat(dashboard): suivre l'activité du site en direct`
 
