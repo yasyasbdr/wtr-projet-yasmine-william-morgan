@@ -32,6 +32,12 @@ const routes = {
     tokens: [[0,"api"],[0,"events"]],
     types: placeholder as Registry['events.stream']['types'],
   },
+  'dashboard.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/dashboard',
+    tokens: [[0,"api"],[0,"dashboard"]],
+    types: placeholder as Registry['dashboard.show']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }

@@ -1,5 +1,6 @@
 import type { Server, Socket } from 'socket.io'
 import User from '#models/user'
+import { sendDashboard } from '#services/dashboard'
 
 // Contrat entre nous trois : toute action WebSocket reçoit cette réponse
 export type Ack = (reply: { ok: true } | { ok: false; reason: string }) => void
@@ -30,6 +31,7 @@ export function registerRoomHandlers(io: Server, socket: Socket) {
     await socket.join('game:' + gameId)
     ack({ ok: true })
     await sendMembers(io, gameId)
+    await sendDashboard(io)
   })
 
   socket.on('room:leave', async (gameId: number, ack: Ack) => {
@@ -42,6 +44,7 @@ export function registerRoomHandlers(io: Server, socket: Socket) {
     await socket.leave(room)
     ack({ ok: true })
     await sendMembers(io, gameId)
+    await sendDashboard(io)
   })
 
   // Onglet fermé ou réseau coupé. On écoute "disconnecting" et pas "disconnect" :
