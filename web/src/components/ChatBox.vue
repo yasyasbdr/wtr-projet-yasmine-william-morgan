@@ -12,8 +12,15 @@ type ChatMessage = {
   // Seulement pour un message privé
   to?: Person
   text: string
+  // Seulement pour une image : adresse locale créée à partir du binaire reçu
+  imageUrl?: string
   sentAt: string
 }
+type ChatImage = { gameId: number; from: Person; type: string; data: ArrayBuffer; sentAt: string }
+
+// Même limite que le serveur. Vérifiée aussi ici : au-delà de 1 Mo, socket.io
+// couperait la connexion avant même que le serveur puisse refuser.
+const MAX_IMAGE_SIZE = 500 * 1024
 
 const messages = ref<ChatMessage[]>([])
 const members = ref<Person[]>([])
@@ -30,6 +37,14 @@ const recipients = computed(() => members.value.filter((m) => m.id !== user.valu
 // Le serveur renvoie aussi les nôtres : on ne les ajoute pas soi-même.
 function onMessage(message: ChatMessage) {
   if (message.gameId === props.gameId) messages.value.push(message)
+}
+
+// Bonus « envoi d'images » : socket.io rend le binaire reçu en ArrayBuffer.
+// On en fait un Blob, puis une adresse blob: locale que <img> sait afficher.
+function onImage(image: ChatImage) {
+  if (image.gameId !== props.gameId) return
+  const imageUrl = URL.createObjectURL(new Blob([image.data], { type: image.type }))
+  messages.value.push({ gameId: image.gameId, from: image.from, text: '', imageUrl, sentAt: image.sentAt })
 }
 
 function onMembers(data: { gameId: number; members: Person[] }) {
@@ -50,6 +65,7 @@ function onTyping(data: { gameId: number; user: Person; typing: boolean }) {
 onMounted(() => {
   socket?.on('chat:message', onMessage)
   socket?.on('chat:private', onMessage)
+  socket?.on('chat:image', onImage)
   socket?.on('room:members', onMembers)
   socket?.on('chat:typing', onTyping)
 })
@@ -59,6 +75,9 @@ onUnmounted(() => {
   stopTyping()
   socket?.off('chat:message', onMessage)
   socket?.off('chat:private', onMessage)
+  socket?.off('chat:image', onImage)
+  // Les adresses blob: gardent l'image en mémoire tant qu'on ne les libère pas
+  for (const message of messages.value) if (message.imageUrl) URL.revokeObjectURL(message.imageUrl)
   socket?.off('room:members', onMembers)
   socket?.off('chat:typing', onTyping)
 })
@@ -103,6 +122,27 @@ async function send() {
   else error.value = reply?.reason ?? 'pas de connexion au serveur'
 }
 
+async function sendImage(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  // Vidé tout de suite : on peut ainsi renvoyer la même image
+  input.value = ''
+  if (!file) return
+
+  error.value = ''
+  if (file.size > MAX_IMAGE_SIZE) {
+    error.value = 'image trop lourde (500 Ko au maximum)'
+    return
+  }
+  // En binaire (ArrayBuffer) : socket.io l'envoie tel quel, sans le convertir en texte
+  const reply = await socket?.emitWithAck('chat:image', {
+    gameId: props.gameId,
+    type: file.type,
+    data: await file.arrayBuffer(),
+  })
+  if (!reply?.ok) error.value = reply?.reason ?? 'pas de connexion au serveur'
+}
+
 function time(iso: string) {
   return new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
 }
@@ -115,7 +155,14 @@ function time(iso: string) {
       <!-- {{ }} affiche du texte : un message contenant du HTML n'est jamais interprété -->
       <li v-for="(message, index) in messages" :key="index" :class="{ private: message.to }">
         {{ time(message.sentAt) }} <strong>{{ message.from.name }}</strong>
-        <em v-if="message.to"> (privé à {{ message.to.name }})</em> : {{ message.text }}
+        <em v-if="message.to"> (privé à {{ message.to.name }})</em> :
+        <img
+          v-if="message.imageUrl"
+          :src="message.imageUrl"
+          :alt="`image envoyée par ${message.from.name}`"
+          class="image"
+        />
+        <template v-else>{{ message.text }}</template>
       </li>
     </ul>
     <p v-if="typers.length" class="typing">
@@ -131,6 +178,10 @@ function time(iso: string) {
       </select>
       <input v-model="text" maxlength="500" placeholder="Votre message" @input="onInput" />
       <button>Envoyer</button>
+      <label>
+        Envoyer une image (500 Ko au maximum)
+        <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" @change="sendImage" />
+      </label>
       <p v-if="error" class="error">{{ error }}</p>
     </form>
   </section>
@@ -139,6 +190,12 @@ function time(iso: string) {
 <style scoped>
 .private {
   color: #6a1b9a;
+}
+
+.image {
+  display: block;
+  max-width: 15rem;
+  max-height: 15rem;
 }
 
 .typing {
