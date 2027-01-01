@@ -1,0 +1,14 @@
+services:
+  db:
+    ports: !reset []
+    restart: unless-stopped
+
+  api:
+    ports: !reset []
+    restart: unless-stopped
+
+  web:
+    # 127.0.0.1 : le site passe forcément par Caddy, donc par HTTPS
+    ports: !override
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped

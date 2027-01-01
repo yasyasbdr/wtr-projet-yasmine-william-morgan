@@ -3,20 +3,12 @@
 Jeu d'échecs en ligne en temps réel : salons de partie avec chat (WebSocket / socket.io),
 actualités, notifications et tableau de bord admin (SSE).
 
-## Groupe
-
-| Prénom | NOM | Classe |
-|---|---|---|
-| Yasmine | TODO | TODO |
-| William | TODO | TODO |
-| Morgan | TODO | TODO |
-
 ## Stack
 
 - **API** : AdonisJS 7 (TypeScript), dossier [`api/`](api/)
 - **Base de données** : PostgreSQL 18
 - **Front** : Vue.js 3 (TypeScript), dossier [`web/`](web/), servi par nginx dans Docker
-- **Temps réel** : socket.io (WebSocket) et SSE — à venir
+- **Temps réel** : socket.io (WebSocket) et SSE
 
 ## Lancer le projet avec Docker
 
@@ -51,13 +43,13 @@ Les valeurs fournies fonctionnent en local. Dans Docker, `compose.yaml` remplace
 | `LOG_LEVEL` | Niveau des logs | `info` |
 | `APP_KEY` | Clé de chiffrement des cookies de session | valeur fournie (locale uniquement) |
 | `APP_URL` | URL publique ; si elle commence par `https`, les cookies sont `secure` | `http://localhost:3333` |
-| `SESSION_DRIVER` | Stockage des sessions | `cookie` |
+| `SESSION_DRIVER` | Stockage des sessions ; garder `cookie`, car socket.io y lit l'utilisateur connecté | `cookie` |
 | `DB_HOST` / `DB_PORT` | PostgreSQL vu depuis la machine | `localhost` / `5433` |
 | `DB_USER` / `DB_PASSWORD` / `DB_DATABASE` | Identifiants PostgreSQL (identiques à `compose.yaml`) | `chess` / `chess` / `chess` |
 
 ## Fixtures et comptes de test
 
-Les fixtures sont chargées automatiquement au lancement du conteneur `api`.
+Les fixtures créent 4 comptes et 2 actualités. Elles sont chargées automatiquement au lancement du conteneur `api`.
 Pour les recharger à la main :
 
 ```bash
@@ -74,6 +66,8 @@ docker compose exec api node ace db:seed
 Les comptes sont définis dans [`api/database/seeders/user_seeder.ts`](api/database/seeders/user_seeder.ts).
 
 ## Développer l'API sans reconstruire l'image
+
+Prérequis : Node 24.
 
 ```bash
 docker compose up -d db          # seulement PostgreSQL (port 5433)
@@ -95,6 +89,16 @@ npm install
 npm run dev                      # rechargement à chaud sur http://localhost:5173
 ```
 
-## Site déployé
+## Déployer le site
 
-TODO (bonus)
+1. Créer `api/.env` sur le serveur. Les autres variables gardent les valeurs de `api/.env.example`.
+
+```bash
+echo "APP_KEY=$(openssl rand -hex 16)" > api/.env
+echo "APP_URL=https://url_du_site.fr" >> api/.env
+```
+
+2. Lancer le projet. 
+```bash
+docker compose -f compose.yaml -f compose.prod.yaml up --build -d
+```
