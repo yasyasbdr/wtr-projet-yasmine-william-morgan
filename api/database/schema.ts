@@ -32,6 +32,19 @@ export class AuthAccessTokenSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class GameBanSchema extends BaseModel {
+  static $columns = ['createdAt', 'gameId', 'id', 'userId'] as const
+  $columns = GameBanSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare gameId: number
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare userId: number
+}
+
 export class NewsSchema extends BaseModel {
   static $columns = ['content', 'createdAt', 'id', 'title'] as const
   $columns = NewsSchema.$columns

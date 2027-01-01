@@ -11,11 +11,10 @@ export default defineConfig({
     },
   },
   server: {
-    // Vite transmet ces adresses à l'API. Le navigateur ne voit qu'une origine (localhost:5173) :
-    // pas besoin de cors() comme sur la slide 15, et le cookie de session part tout seul.
+    // Vite transmet ces adresses à l'API
     proxy: {
       '/api': 'http://localhost:3333',
-      // ws: true transmet aussi l'Upgrade WebSocket (cours, slide 47)
+      // ws: true transmet l'Upgrade WebSocket 
       '/socket.io': { target: 'http://localhost:3333', ws: true },
     },
   },

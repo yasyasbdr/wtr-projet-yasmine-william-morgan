@@ -6,7 +6,6 @@ const content = ref('')
 const success = ref('')
 const error = ref('')
 
-// Un POST classique : SSE va seulement du serveur vers le client (cours, slide 41)
 async function publish() {
   success.value = ''
   error.value = ''
@@ -15,7 +14,6 @@ async function publish() {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ title: title.value, content: content.value }),
   })
-  // On ne vide les champs que si l'actualité est publiée : sinon on perdrait le texte
   if (!res.ok) {
     error.value = "L'actualité n'a pas été publiée"
     return

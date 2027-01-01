@@ -16,6 +16,7 @@ import server from '@adonisjs/core/services/server'
 import User from '#models/user'
 import { registerRoomHandlers } from '#services/room'
 import { registerChatHandlers } from '#services/chat'
+import { registerModerationHandlers } from '#services/moderation'
 import { sendDashboard } from '#services/dashboard'
 
 // Exporté pour que le chat, le coup et la modération puissent émettre
@@ -63,5 +64,6 @@ app.ready(() => {
     // Un fichier par domaine : rejoindre, quitter, et savoir qui est là
     registerRoomHandlers(io, socket)
     registerChatHandlers(io, socket)
+    registerModerationHandlers(io, socket)
   })
 })
