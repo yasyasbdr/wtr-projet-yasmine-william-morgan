@@ -17,8 +17,6 @@ export default class NewsController {
   async store({ request, response }: HttpContext) {
     const news = await News.create(await request.validateUsing(newsValidator))
 
-    // cours, slide 39. Enregistrée avant l'envoi : SSE ne garde rien,
-    // un utilisateur absent la retrouvera avec GET /api/news
     sendToAll('news', news)
 
     return response.created(news)

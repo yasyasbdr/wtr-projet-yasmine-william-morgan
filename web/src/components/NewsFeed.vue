@@ -5,13 +5,11 @@ import { source } from '@/events'
 type News = { id: number; title: string; content: string; createdAt: string }
 const newsList = ref<News[]>([])
 
-// cours, slide 38 : la nouvelle actualité s'ajoute en haut de la liste
 function addNews(event: MessageEvent) {
   newsList.value.unshift(JSON.parse(event.data))
 }
 
 onMounted(async () => {
-  // On écoute avant de charger : une actualité publiée pendant le fetch n'est pas perdue
   source?.addEventListener('news', addNews)
 
   const res = await fetch('/api/news')

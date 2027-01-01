@@ -1,12 +1,16 @@
 import type { Server, Socket } from 'socket.io'
 import User from '#models/user'
+import { isBanned } from '#services/bans'
 import { sendDashboard } from '#services/dashboard'
 
 // Contrat entre nous trois : toute action WebSocket reçoit cette réponse
 export type Ack = (reply: { ok: true } | { ok: false; reason: string }) => void
 
+// Le plus grand entier de PostgreSQL : au-delà, la requête échoue et arrête l'API
+const MAX_GAME_ID = 2_147_483_647
+
 // Envoie à toute la room la liste des présents : le client l'affiche telle quelle
-async function sendMembers(io: Server, gameId: number) {
+export async function sendMembers(io: Server, gameId: number) {
   const room = 'game:' + gameId
   const sockets = await io.in(room).fetchSockets()
   // Un Set : un joueur ouvert dans deux onglets n'apparaît qu'une fois
@@ -23,10 +27,12 @@ export function registerRoomHandlers(io: Server, socket: Socket) {
     // Un client modifié qui n'envoie pas d'ack ne doit pas faire planter le serveur
     if (typeof ack !== 'function') return
     // Tant que la table games de A n'existe pas, on vérifie seulement la forme
-    if (!Number.isInteger(gameId) || gameId <= 0) {
+    if (!Number.isInteger(gameId) || gameId <= 0 || gameId > MAX_GAME_ID) {
       return ack({ ok: false, reason: 'partie inconnue' })
     }
-    // C4 : refuser ici un joueur exclu, avec isBanned(gameId, socket.data.userId)
+    if (await isBanned(gameId, socket.data.userId)) {
+      return ack({ ok: false, reason: 'tu as été exclu de cette partie' })
+    }
 
     await socket.join('game:' + gameId)
     ack({ ok: true })

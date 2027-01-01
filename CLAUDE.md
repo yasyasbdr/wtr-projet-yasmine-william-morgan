@@ -82,8 +82,8 @@ Comptes de test : `admin@chess.test` / `admin1234`, puis `alice@`, `bob@` et `ch
 
 Demande dans `main` : la table `games` (A), socket.io et `room:join` (B).
 
-- [ ] **a.** Table `game_bans` et événement `admin:kick`. À voir : l'exclu ne peut ni écrire, ni jouer, ni revenir, même avec deux onglets.
-- [ ] **b.** Bouton visible par l'admin. L'exclu voit un message et retourne à l'accueil.
+- [x] **a.** Table `game_bans` et événement `admin:kick`. À voir : l'exclu ne peut ni écrire, ni jouer, ni revenir, même avec deux onglets.
+- [x] **b.** Bouton visible par l'admin. L'exclu voit un message et retourne à l'accueil.
 
 ### C5 : `feat(deploiement): mettre le site en ligne et finir le README`
 
